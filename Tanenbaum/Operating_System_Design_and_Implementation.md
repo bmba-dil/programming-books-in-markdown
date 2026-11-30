@@ -169,7 +169,7 @@ _p. 2_
 
 The placement of the operating system is shown in [Fig. 1-1](#1-introduction). At the bottom is the hardware, which, in many cases, is itself composed of two or more levels (or layers). The lowest level contains physical devices, consisting of integrated circuit chips, wires, power supplies, cathode ray tubes, and similar physical devices. How these are constructed and how they work is the province of the electrical engineer.
 
-![Figure 1-1](../img/fig-1-1.png)
+![Figure 1-1](img/fig-1-1.png)
 
 _Figure 1-1. A computer system consists of hardware, system programs, and application programs._
 
@@ -269,7 +269,7 @@ When the computer finished whatever job it was currently running, an operator wo
 
 Given the high cost of the equipment, it is not surprising that people quickly looked for ways to reduce the wasted time. The solution generally adopted was the **batch system**. The idea behind it was to collect a tray full of jobs in the input room and then read them onto a magnetic tape using a small (relatively) inexpensive computer, such as the IBM 1401, which was very good at reading cards, copying tapes, and printing output, but not at all good at numerical calculations. Other, much more expensive machines, such as the IBM 7094, were used for the real computing. This situation is shown in [Fig. 1-2](#122-the-second-generation-195565-transistors-and-batch-systems).
 
-![Figure 1-2](../img/fig-1-2.png)
+![Figure 1-2](img/fig-1-2.png)
 
 _Figure 1-2. An early batch system. (a) Programmers bring cards to 1401. (b) 1401 reads batch of jobs onto tape. (c) Operator carries input tape to 7094. (d) 7094 does computing. (e) Operator carries output tape to 1401. (f) 1401 prints output._
 
@@ -281,7 +281,7 @@ Then came a \$FORTRAN card, telling the operating system to load the FORTRAN com
 
 _p. 9_
 
-![Figure 1-3](../img/fig-1-3.png)
+![Figure 1-3](img/fig-1-3.png)
 
 _Figure 1-3. Structure of a typical FMS job._
 
@@ -313,7 +313,7 @@ Probably the most important of these was **multiprogramming**. On the 7094, when
 
 The solution that evolved was to partition memory into several pieces, with a different job in each partition, as shown in [Fig. 1-4](#123-the-third-generation-19651980-ics-and-multiprogramming). While one job was waiting for I/O to complete, another job could be using the CPU. If enough jobs could be held in main memory at once, the CPU could be kept busy nearly 100 percent of the time. Having multiple jobs safely in memory at once requires special hardware to protect each job against snooping and mischief by the other ones, but the 360 and other third-generation systems were equipped with this hardware.
 
-![Figure 1-4](../img/fig-1-4.png)
+![Figure 1-4](img/fig-1-4.png)
 
 _Figure 1-4. A multiprogramming system with three jobs in memory._
 
@@ -451,7 +451,7 @@ On Windows and other operating systems that have a GUI, (double) clicking on a d
 
 If a process can create one or more other processes (usually referred to as **child processes**) and these processes in turn can create child processes, we quickly arrive at the process tree structure of [Fig. 1-5](#131-processes). Related processes that are cooperating to get some job done often need to communicate with one another and synchronize their activities. This communication is called **interprocess communication**, and will be addressed in detail in [Chap. 2](#2-processes).
 
-![Figure 1-5](../img/fig-1-5.png)
+![Figure 1-5](img/fig-1-5.png)
 
 _Figure 1-5. A process tree. Process A created two child processes, B and C. Process B created three child processes, D, E, and F._
 
@@ -477,7 +477,7 @@ To provide a place to keep files, MINIX 3 has the concept of a **directory** as 
 
 Directory entries may be either files or other directories. This model also gives rise to a hierarchy—the file system—as shown in [Fig. 1-6](#132-files).
 
-![Figure 1-6](../img/fig-1-6.png)
+![Figure 1-6](img/fig-1-6.png)
 
 _Figure 1-6. A file system for a university department._
 
@@ -497,7 +497,7 @@ Before a file can be read or written, it must be opened, at which time the permi
 
 Another important concept in MINIX 3 is the mounted file system. Nearly all personal computers have one or more CD-ROM drives into which CD-ROMs can be inserted and removed. To provide a clean way to deal with removable media (CD-ROMs, DVDs, floppies, Zip drives, etc.), MINIX 3 allows the file system on a CD-ROM to be attached to the main tree. Consider the situation of [Fig. 1-7](#132-files)(a). Before the `mount` call, the **root file system**, on the hard disk, and a second file system, on a CD-ROM, are separate and unrelated. However, the file system on the CD-ROM cannot be used, because there is no way to specify path names on it. MINIX 3 does not allow path names to be prefixed by a drive name or number; that is precisely the kind of device dependence that operating systems ought to eliminate. Instead, the `mount` system call allows the file system on the CD-ROM to be attached to the root file system wherever the program wants it to be. In [Fig. 1-7](#132-files)(b) the file system on drive 0 has been mounted on directory `b`, thus allowing access to files `/b/x` and `/b/y`. If directory `b` had originally contained any files they would not be accessible while the CD-ROM was mounted, since `/b` would refer to the root directory of drive 0. (Not being able to access these files is not as serious as it at first seems: file systems are nearly always mounted on empty directories.) If a system contains multiple hard disks, they can all be mounted into a single tree as well.
 
-![Figure 1-7](../img/fig-1-7.png)
+![Figure 1-7](img/fig-1-7.png)
 
 _Figure 1-7. (a) Before mounting, the files on drive 0 are not accessible. (b) After mounting, they are part of the file hierarchy._
 
@@ -509,7 +509,7 @@ The last feature we will discuss in this overview is one that relates to both pr
 
 A **pipe** is a sort of pseudofile that can be used to connect two processes, as shown in [Fig. 1-8](#132-files). If processes _A_ and _B_ wish to talk using a pipe, they must set it up in advance. When process _A_ wants to send data to process _B_, it writes on the pipe as though it were an output file. Process _B_ can read the data by reading from the pipe as though it were an input file. Thus, communication between processes in MINIX 3 looks very much like ordinary file reads and writes. Stronger yet, the only way a process can discover that the output file it is writing on is not really a file, but a pipe, is by making a special system call.
 
-![Figure 1-8](../img/fig-1-8.png)
+![Figure 1-8](img/fig-1-8.png)
 
 _Figure 1-8. Two processes connected by a pipe._
 
@@ -715,7 +715,7 @@ Processes in MINIX 3 have their memory divided up into three segments: the **tex
 
 _p. 31_
 
-![Figure 1-11](../img/fig-1-11.png)
+![Figure 1-11](img/fig-1-11.png)
 
 _Figure 1-11. Processes have three segments: text, data, and stack. In this example, all three are in one address space, but separate instruction and data space is also supported._
 
@@ -937,7 +937,7 @@ link("/usr/jim/memo", "/usr/ast/note");
 
 the file `memo` in `jim`’s directory is now entered into `ast`’s directory under the name `note`. Thereafter, `/usr/jim/memo` and `/usr/ast/note` refer to the same file.
 
-![Figure 1-14](../img/fig-1-14.png)
+![Figure 1-14](img/fig-1-14.png)
 
 *Figure 1-14. (a) Two directories before linking `/usr/jim/memo` to `ast`’s directory. (b) The same directories after linking.*
 
@@ -955,7 +955,7 @@ mount("/dev/cdrom0", "/mnt", 0);
 
 where the first parameter is the name of a block special file for CD-ROM drive 0, the second parameter is the place in the tree where it is to be mounted, and the third one tells whether the file system is to be mounted read-write or read-only.
 
-![Figure 1-15](../img/fig-1-15.png)
+![Figure 1-15](img/fig-1-15.png)
 
 _Figure 1-15. (a) File system before the mount. (b) File system after the mount._
 
@@ -1037,7 +1037,7 @@ _p. 44_
 
 In preparation for calling the `read` library procedure, which actually makes the `read` system call, the calling program first pushes the parameters onto the stack, as shown in steps 1–3 in [Fig. 1-16](#151-monolithic-systems). C and C++ compilers push the parameters onto the stack in reverse order for historical reasons (having to do with making the first parameter to `printf`, the format string, appear on top of the stack). The first and third parameters are called by value, but the second parameter is passed by reference, meaning that the address of the buffer (indicated by &) is passed, not the contents of the buffer. Then comes the actual call to the library procedure (step 4). This instruction is the normal procedure call instruction used to call all procedures.
 
-![Figure 1-16](../img/fig-1-16.png)
+![Figure 1-16](img/fig-1-16.png)
 
 *Figure 1-16. The 11 steps in making the system call `read(fd, buffer, nbytes)`.*
 
@@ -1059,7 +1059,7 @@ In this model, for each system call there is one service procedure that takes ca
 
 _p. 45_
 
-![Figure 1-17](../img/fig-1-17.png)
+![Figure 1-17](img/fig-1-17.png)
 
 _Figure 1-17. A simple structuring model for a monolithic system._
 
@@ -1101,7 +1101,7 @@ _p. 47_
 
 The heart of the system, known as the **virtual machine monitor**, runs on the bare hardware and does the multiprogramming, providing not one, but several virtual machines to the next layer up, as shown in [Fig. 1-19](#153-virtual-machines). However, unlike all other operating systems, these virtual machines are not extended machines, with files and other nice features. Instead, they are _exact_ copies of the bare hardware, including kernel/user mode, I/O, interrupts, and everything else the real machine has.
 
-![Figure 1-19](../img/fig-1-19.png)
+![Figure 1-19](img/fig-1-19.png)
 
 _Figure 1-19. The structure of VM/370 with CMS._
 
@@ -1145,13 +1145,13 @@ _p. 50_
 
 In this model, shown in [Fig. 1-20](#155-client-server-model), all the kernel does is handle the communication between clients and servers. By splitting the operating system up into parts, each of which only handles one facet of the system, such as file service, process service, terminal service, or memory service, each part becomes small and manageable. Furthermore, because all the servers run as user-mode processes, and not in kernel mode, they do not have direct access to the hardware. As a consequence, if a bug in the file server is triggered, the file service may crash, but this will not usually bring the whole machine down.
 
-![Figure 1-20](../img/fig-1-20.png)
+![Figure 1-20](img/fig-1-20.png)
 
 _Figure 1-20. The client-server model._
 
 Another advantage of the client-server model is its adaptability to use in distributed systems (see [Fig. 1-21](#155-client-server-model)). If a client communicates with a server by sending it messages, the client need not know whether the message is handled locally in its own machine, or whether it was sent across a network to a server on a remote machine. As far as the client is concerned, the same thing happens in both cases: a request was sent and a reply came back.
 
-![Figure 1-21](../img/fig-1-21.png)
+![Figure 1-21](img/fig-1-21.png)
 
 _Figure 1-21. The client-server model in a distributed system._
 
@@ -1263,7 +1263,7 @@ Conceptually, each process has its own virtual CPU. In reality, of course, the r
 
 In [Fig. 2-1](#211-the-process-model)(a) we see a computer multiprogramming four programs in memory. In [Fig. 2-1](#211-the-process-model)(b) we see four processes, each with its own flow of control (i.e., its own program counter), and each one running independently of the other ones. Of course, there is only one physical program counter, so when each process runs, its logical program counter is loaded into the real program counter. When it is finished for the time being, the physical program counter is saved in the process’ logical program counter in memory. In [Fig. 2-1](#211-the-process-model)(c) we see that viewed over a long enough time interval, all the processes have made progress, but at any given instant only one process is actually running.
 
-![Figure 2-1](../img/fig-2-1.png)
+![Figure 2-1](img/fig-2-1.png)
 
 _Figure 2-1. (a) Multiprogramming of four programs. (b) Conceptual model of four independent, sequential processes. (c) Only one program is active at any instant._
 
@@ -1365,7 +1365,7 @@ When a process blocks, it does so because logically it cannot continue, typicall
 
 3. Blocked (unable to run until some external event happens).
 
-![Figure 2-2](../img/fig-2-2.png)
+![Figure 2-2](img/fig-2-2.png)
 
 _Figure 2-2. A process can be in running, blocked, or ready state. Transitions between these states are as shown._
 
@@ -1383,7 +1383,7 @@ Using the process model, it becomes much easier to think about what is going on 
 
 This view gives rise to the model shown in [Fig. 2-3](#215-process-states). Here the lowest level of the operating system is the scheduler, with a variety of processes on top of it. All the interrupt handling and details of actually starting and stopping processes are hidden away in the scheduler, which is actually quite small. The rest of the operating system is nicely structured in process form. The model of [Fig. 2-3](#215-process-states) is used in MINIX 3. Of course, the “scheduler” is not the only thing in the lowest layer, there is also support for interrupt handling and interprocess communication. Nevertheless, to a first approximation, it does show the basic structure.
 
-![Figure 2-3](../img/fig-2-3.png)
+![Figure 2-3](img/fig-2-3.png)
 
 _Figure 2-3. The lowest layer of a process-structured operating system handles interrupts and scheduling. Above that layer are sequential processes._
 
@@ -1452,7 +1452,7 @@ The other concept a process has is a thread of execution, usually shortened to j
 
 What threads add to the process model is to allow multiple executions to take place in the same process environment, to a large degree independent of one another. In [Fig. 2-6](#217-threads)(a) we see three traditional processes. Each process has its own address space and a single thread of control. In contrast, in [Fig. 2-6](#217-threads)(b) we see a single process with three threads of control. Although in both cases we have three threads, in [Fig. 2-6](#217-threads)(a) each of them operates in a different address space, whereas in [Fig. 2-6](#217-threads)(b) all three of them share the same address space.
 
-![Figure 2-6](../img/fig-2-6.png)
+![Figure 2-6](img/fig-2-6.png)
 
 _Figure 2-6. (a) Three processes each with one thread. (b) One process with three threads._
 
@@ -1515,7 +1515,7 @@ In some operating systems, processes that are working together may share some co
 
 Imagine that our spooler directory has a large number of slots, numbered 0, 1, 2, ..., each one capable of holding a file name. Also imagine that there are two shared variables, `out`, which points to the next file to be printed, and `in`, which points to the next free slot in the directory. These two variables might well be kept in a two-word file available to all processes. At a certain instant, slots 0 to 3 are empty (the files have already been printed) and slots 4 to 6 are full (with the names of files to be printed). More or less simultaneously, processes _A_ and _B_ decide they want to queue a file for printing. This situation is shown in [Fig. 2-8](#221-race-conditions).
 
-![Figure 2-8](../img/fig-2-8.png)
+![Figure 2-8](img/fig-2-8.png)
 
 _Figure 2-8. Two processes want to access shared memory at the same time._
 
@@ -1549,7 +1549,7 @@ _p. 71_
 
 The behavior that we want is shown in [Fig. 2-9](#222-critical-sections). Here process _A_ enters its critical region at time *T*₁. A little later, at time *T*₂ process _B_ attempts to enter its critical region but fails because another process is already in its critical region and we allow only one at a time. Consequently, _B_ is temporarily suspended until time *T*₃ when _A_ leaves its critical region, allowing _B_ to enter immediately. Eventually _B_ leaves (at *T*₄) and we are back to the original situation with no processes in their critical regions.
 
-![Figure 2-9](../img/fig-2-9.png)
+![Figure 2-9](img/fig-2-9.png)
 
 _Figure 2-9. Mutual exclusion using critical regions._
 
@@ -2014,7 +2014,7 @@ _p. 89_
 
 In 1965, Dijkstra posed and solved a synchronization problem he called the **dining philosophers problem**. Since that time, everyone inventing yet another synchronization primitive has felt obligated to demonstrate how wonderful the new primitive is by showing how elegantly it solves the dining philosophers problem. The problem can be stated quite simply as follows. Five philosophers are seated around a circular table. Each philosopher has a plate of spaghetti. The spaghetti is so slippery that a philosopher needs two forks to eat it. Between each pair of plates is one fork. The layout of the table is illustrated in [Fig. 2-18](#231-the-dining-philosophers-problem).
 
-![Figure 2-18](../img/fig-2-18.png)
+![Figure 2-18](img/fig-2-18.png)
 
 _Figure 2-18. Lunch time in the Philosophy Department._
 
@@ -2174,7 +2174,7 @@ Nearly all processes alternate bursts of computing with (disk) I/O requests, as 
 
 Typically the CPU runs for a while without stopping, then a system call is made to read from a file or write to a file. When the system call completes, the CPU computes again until it needs more data or has to write more data, and so on. Note that some I/O activities count as computing. For example, when the CPU copies bits to a video RAM to update the screen, it is computing, not doing I/O, because the CPU is in use. I/O in this sense is when a process enters the blocked state waiting for an external device to complete its work.
 
-![Figure 2-22](../img/fig-2-22.png)
+![Figure 2-22](img/fig-2-22.png)
 
 _Figure 2-22. Bursts of CPU usage alternate with periods of waiting for I/O. (a) A CPU-bound process. (b) An I/O-bound process._
 
@@ -2302,7 +2302,7 @@ The net result is that each I/O-bound process gets to read 1 block per second an
 
 Now let us look at another nonpreemptive batch algorithm that assumes the run times are known in advance. In an insurance company, for example, people can predict quite accurately how long it will take to run a batch of 1000 claims, since similar work is done every day. When several equally important jobs are sitting in the input queue waiting to be started, the scheduler picks the **shortest job first**. Look at [Fig. 2-24](#242-scheduling-in-batch-systems). Here we find four jobs _A_, _B_, _C_, and _D_ with run times of 8, 4, 4, and 4 minutes, respectively. By running them in that order, the turnaround time for _A_ is 8 minutes, for _B_ is 12 minutes, for _C_ is 16 minutes, and for _D_ is 20 minutes for an average of 14 minutes.
 
-![Figure 2-24](../img/fig-2-24.png)
+![Figure 2-24](img/fig-2-24.png)
 
 _Figure 2-24. An example of shortest job first scheduling. (a) Running four jobs in the original order. (b) Running them in shortest job first order._
 
@@ -2322,7 +2322,7 @@ From a certain perspective, batch systems allow scheduling at three different le
 
 The **admission scheduler** decides which jobs to admit to the system. The others are kept in the input queue until they are selected. A typical algorithm for admission control might be to look for a mix of compute-bound jobs and I/O-bound jobs. Alternatively, short jobs could be admitted quickly whereas longer jobs would have to wait. The admission scheduler is free to hold some jobs in the input queue and admit jobs that arrive later if it so chooses.
 
-![Figure 2-25](../img/fig-2-25.png)
+![Figure 2-25](img/fig-2-25.png)
 
 _Figure 2-25. Three-level scheduling._
 
@@ -2356,7 +2356,7 @@ _p. 103_
 
 Now let us look at some specific scheduling algorithms. One of the oldest, simplest, fairest, and most widely used algorithms is **round robin**. Each process is assigned a time interval, called its **quantum**, which it is allowed to run. If the process is still running at the end of the quantum, the CPU is preempted and given to another process. If the process has blocked or finished before the quantum has elapsed, the CPU switching is done when the process blocks, of course. Round robin is easy to implement. All the scheduler needs to do is maintain a list of runnable processes, as shown in [Fig. 2-26](#243-scheduling-in-interactive-systems)(a). When the process uses up its quantum, it is put on the end of the list, as shown in [Fig. 2-26](#243-scheduling-in-interactive-systems)(b).
 
-![Figure 2-26](../img/fig-2-26.png)
+![Figure 2-26](img/fig-2-26.png)
 
 _Figure 2-26. Round-robin scheduling. (a) The list of runnable processes. (b) The list of runnable processes after B uses up its quantum._
 
@@ -2390,7 +2390,7 @@ _p. 105_
 
 It is often convenient to group processes into priority classes and use priority scheduling among the classes but round-robin scheduling within each class. [Figure 2-27](#243-scheduling-in-interactive-systems) shows a system with four priority classes. The scheduling algorithm is as follows: as long as there are runnable processes in priority class 4, just run each one for one quantum, round-robin fashion, and never bother with lower priority classes. If priority class 4 is empty, then run the class 3 processes round robin. If classes 4 and 3 are both empty, then run class 2 round robin, and so on. If priorities are not adjusted occasionally, lower priority classes may all starve to death.
 
-![Figure 2-27](../img/fig-2-27.png)
+![Figure 2-27](img/fig-2-27.png)
 
 _Figure 2-27. A scheduling algorithm with four priority classes._
 
@@ -2508,7 +2508,7 @@ When the process _A_ finally runs again, thread _A1_ will resume running. It wil
 
 Now consider the case that _A_’s threads have relatively little work to do per CPU burst, for example, 5 msec of work within a 50-msec quantum. Consequently, each one runs for a little while, then yields the CPU back to the thread scheduler. This might lead to the sequence _A1_, _A2_, _A3_, _A1_, _A2_, _A3_, _A1_, _A2_, _A3_, _A1_, before the kernel switches to process _B_. This situation is illustrated in [Fig. 2-28](#246-thread-scheduling)(a).
 
-![Figure 2-28](../img/fig-2-28.png)
+![Figure 2-28](img/fig-2-28.png)
 
 _Figure 2-28. (a) Possible scheduling of user-level threads with a 50-msec process quantum and threads that run 5 msec per CPU burst. (b) Possible scheduling of kernel-level threads with the same characteristics as (a)._
 
@@ -2532,7 +2532,7 @@ Having completed our study of the principles of process management, interprocess
 
 Let us begin our study of MINIX 3 by taking a bird’s-eye view of the system. MINIX 3 is structured in four layers, with each layer performing a well-defined function. The four layers are illustrated in [Fig. 2-29](#251-the-internal-structure-of-minix-3).
 
-![Figure 2-29](../img/fig-2-29.png)
+![Figure 2-29](img/fig-2-29.png)
 
 _Figure 2-29. MINIX 3 is structured in four layers. Only processes in the bottom layer may use privileged (kernel mode) instructions._
 
@@ -2806,7 +2806,7 @@ _p. 130_
 
 [Figure 2-31](#262-compiling-and-running-minix-3) shows the layout of memory after the concatenated programs are separated and loaded. The kernel is loaded in low memory, all the other parts of the boot image are loaded above 1 MB. When user programs are run, the available memory above the kernel will be used first. When a new program will not fit there, it will be loaded in the high memory range, above `init`. Details, of course, depend upon the system configuration. For instance, the example in the figure is for a MINIX 3 file system configured with a block cache that can hold 512 4-KB disk blocks. This is a modest amount; more is recommended if adequate memory is available. On the other hand, if the size of the block cache were reduced drastically it would be possible to make the entire system fit into less than 640K of memory, with room for a few user processes as well.
 
-![Figure 2-31](../img/fig-2-31.png)
+![Figure 2-31](img/fig-2-31.png)
 
 _Figure 2-31. Memory layout after MINIX 3 has been loaded from the disk into memory. The kernel, servers, and drivers are independently compiled and linked programs, listed on the left. Sizes are approximate and not to scale._
 
@@ -3111,7 +3111,7 @@ Data structures and function prototypes for **interprocess communication** are d
 
 The seven message types are shown in [Fig. 2-34](#264-the-minix-3-header-files). In the figure four message types, the first two and the last two, seem identical. Just in terms of size of the data elements they are identical, but many of the data types are different. It happens that on an Intel CPU with a 32-bit word size the `int`, `long`, and pointer data types are all 32-bit types, but this would not necessarily be the case on another kind of hardware. Defining seven distinct formats makes it easier to recompile MINIX 3 for a different architecture.
 
-![Figure 2-34](../img/fig-2-34.png)
+![Figure 2-34](img/fig-2-34.png)
 
 _Figure 2-34. The seven message types used in MINIX 3. The sizes of message elements will vary, depending upon the architecture of the machine; this diagram illustrates sizes on CPUs with 32-bit pointers, such as those of Pentium family members._
 
@@ -3317,7 +3317,7 @@ It is almost time to start looking at the executable code—but not quite. Befor
 
 _p. 157_
 
-![Figure 2-36](../img/fig-2-36.png)
+![Figure 2-36](img/fig-2-36.png)
 
 _Figure 2-36. Disk structures used for bootstrapping. (a) Unpartitioned disk. The first sector is the bootblock. (b) Partitioned disk. The first sector is the master boot record, also called masterboot._
 
@@ -3491,7 +3491,7 @@ When you see this message you know initialization of the kernel is complete. *Pr
 
 Details of interrupt hardware are system dependent, but any system must have elements functionally equivalent to those to be described for systems with 32-bit Intel CPUs. Interrupts generated by hardware devices are electrical signals and are handled in the first place by an interrupt controller, an integrated circuit that can sense a number of such signals and for each one generate a unique data pattern on the processor’s data bus. This is necessary because the processor itself has only one input for sensing all these devices, and thus cannot differentiate which device needs service. PCs using Intel 32-bit processors are normally equipped with two such controller chips. Each can handle eight inputs, but one is a slave which feeds its output to one of the inputs of the master, so fifteen distinct external devices can be sensed by the combination, as shown in [Fig. 2-39](#268-interrupt-handling-in-minix). Some of the fifteen inputs are dedicated; the clock input, IRQ 0, for instance, does not have a connection to any socket into which a new adapter can be plugged. Others are connected to sockets and can be used for whatever device is plugged in.
 
-![Figure 2-39](../img/fig-2-39.png)
+![Figure 2-39](img/fig-2-39.png)
 
 _Figure 2-39. Interrupt processing hardware on a 32-bit Intel PC._
 
@@ -3569,7 +3569,7 @@ Control arrives at `_s_call` following a software interrupt, that is, execution 
 
 _p. 175_
 
-![Figure 2-40](../img/fig-2-40.png)
+![Figure 2-40](img/fig-2-40.png)
 
 _Figure 2-40. (a) How a hardware interrupt is processed. (b) How a system call is made._
 
@@ -3587,7 +3587,7 @@ We have seen that `_restart` (line [6681](src/kernel/mpx386.s#L382)) is reached 
 
 [Fig. 2-41](#268-interrupt-handling-in-minix) is a simplified summary of how control passes back and forth between processes and the kernel via `_restart`.
 
-![Figure 2-41](../img/fig-2-41.png)
+![Figure 2-41](img/fig-2-41.png)
 
 _Figure 2-41. Restart is the common point reached after system startup, interrupts, or system calls. The most deserving process (which may be and often is a different process from the last one interrupted) runs next. Not shown in this diagram are interrupts that occur while the kernel itself is running._
 
@@ -3651,7 +3651,7 @@ If, on the other hand, the receiver is not blocked, or is blocked but waiting fo
 
 _p. 181_
 
-![Figure 2-42](../img/fig-2-42.png)
+![Figure 2-42](img/fig-2-42.png)
 
 _Figure 2-42. Queueing of processes trying to send to process 0._
 
@@ -3681,7 +3681,7 @@ The array `rdy_head` has one entry for each queue, with that entry pointing to t
 
 _p. 183_
 
-![Figure 2-43](../img/fig-2-43.png)
+![Figure 2-43](img/fig-2-43.png)
 
 _Figure 2-43. The scheduler maintains sixteen queues, one per priority level. Shown here is the initial queuing of processes as MINIX 3 starts up._
 
@@ -3765,7 +3765,7 @@ _p. 189_
 
 There are good reasons for the way the data are structured in the descriptors, based on details of the hardware and the need to maintain compatibility between advanced processors and the 16-bit 286 processor. Fortunately, we can usually leave these details to Intel’s processor designers. For the most part, the C language allows us to avoid the details. However, in implementing a real operating system the details must be faced at some point. [Figure 2-44](#2611-hardware-dependent-kernel-support) shows the internal structure of one kind of segment descriptor. Note that the base address, which C programs can refer to as a simple 32-bit unsigned integer, is split into three parts, two of which are separated by a number of 1-, 2-, and 4-bit quantities. The limit is a 20-bit quantity stored as separate 16-bit and 4-bit chunks. The limit is interpreted as either a number of bytes or a number of 4096-byte pages, based on the value of the _G_ (granularity) bit. Other descriptors, such as those used to specify how interrupts are handled, have different, but equally complex structures. We discuss these structures in more detail in [Chap. 4](#4-memory-management).
 
-![Figure 2-44](../img/fig-2-44.png)
+![Figure 2-44](img/fig-2-44.png)
 
 _Figure 2-44. The format of an Intel segment descriptor._
 
@@ -3988,7 +3988,7 @@ To finish our discussion of the system task, we will look at its role in handlin
 
 _p. 203_
 
-![Figure 2-46](../img/fig-2-46.png)
+![Figure 2-46](img/fig-2-46.png)
 
 _Figure 2-46. (a) Worst case for reading a block requires eleven messages. (b) Best case for reading a block requires four messages._
 
@@ -4010,7 +4010,7 @@ The other kind of clock is built out of three components: a crystal oscillator, 
 
 Computers whose advertised clock rate is higher than 200 MHz normally use a slower clock and a clock multiplier circuit.
 
-![Figure 2-47](../img/fig-2-47.png)
+![Figure 2-47](img/fig-2-47.png)
 
 _Figure 2-47. A programmable clock._
 
@@ -4050,7 +4050,7 @@ Three approaches can be taken to solve this problem. The first way is to use a 6
 
 The third approach is to count ticks, but to do that relative to the time the system was booted, rather than relative to a fixed external moment. When the backup clock is read or the user types in the real time, the system boot time is calculated from the current time-of-day value and stored in memory in any convenient form. When the time of day is requested, the stored time of day is added to the counter to get the current time of day. All three approaches are shown in [Fig. 2-48](#282-clock-software).
 
-![Figure 2-48](../img/fig-2-48.png)
+![Figure 2-48](img/fig-2-48.png)
 
 _Figure 2-48. Three ways to maintain the time of day._
 
@@ -4068,7 +4068,7 @@ If the clock driver had enough clocks, it could set a separate clock for each re
 
 If many signals are expected, it is more efficient to simulate multiple clocks by chaining all the pending clock requests together, sorted on time, in a linked list, as shown in [Fig. 2-49](#282-clock-software). Each entry on the list tells how many clock ticks following the previous one to wait before causing a signal. In this example, signals are pending for 4203, 4207, 4213, 4215, and 4216.
 
-![Figure 2-49](../img/fig-2-49.png)
+![Figure 2-49](img/fig-2-49.png)
 
 _Figure 2-49. Simulating multiple timers with a single clock._
 
@@ -4376,7 +4376,7 @@ _Figure 3-1. Some typical device, network, and bus data rates._
 
 I/O units typically consist of a mechanical component and an electronic component. It is often possible to separate the two portions to provide a more modular and general design. The electronic component is called the **device controller** or **adapter**. On personal computers, it often takes the form of a printed circuit card that can be inserted into an expansion slot. The mechanical component is the device itself. This arrangement is shown in [Fig. 3-2](#312-device-controllers).
 
-![Figure 3-2](../img/fig-3-2.png)
+![Figure 3-2](img/fig-3-2.png)
 
 _Figure 3-2. A model for connecting the CPU, memory, controllers, and I/O devices._
 
@@ -4418,7 +4418,7 @@ the CPU can write the contents of REG to a control register. Most early computer
 
 In this scheme, the address spaces for memory and I/O are different, as shown in [Fig. 3-3](#313-memory-mapped-io)(a).
 
-![Figure 3-3](../img/fig-3-3.png)
+![Figure 3-3](img/fig-3-3.png)
 
 _Figure 3-3. (a) Separate I/O and memory space. (b) Memory-mapped I/O. (c) Hybrid._
 
@@ -4444,7 +4444,7 @@ Whether or not a system has memory-mapped I/O, its CPU needs to address the devi
 
 No matter where it is physically located, the DMA controller has access to the system bus independent of the CPU, as shown in [Fig. 3-4](#315-direct-memory-access-dma). It contains several registers that can be written and read by the CPU. These include a memory address register, a byte count register, and one or more control registers. The control registers specify the I/O port to use, the direction of the transfer (reading from the I/O device or writing to the I/O device), the transfer unit (byte at a time or word at a time), and the number of bytes to transfer in one burst.
 
-![Figure 3-4](../img/fig-3-4.png)
+![Figure 3-4](img/fig-3-4.png)
 
 _Figure 3-4. Operation of a DMA transfer._
 
@@ -4494,7 +4494,7 @@ I/O software is often organized in four layers, as shown in [Fig. 3-5](#321-goal
 
 _p. 231_
 
-![Figure 3-5](../img/fig-3-5.png)
+![Figure 3-5](img/fig-3-5.png)
 
 _Figure 3-5. Layers of the I/O software system._
 
@@ -4552,7 +4552,7 @@ A major issue in an operating system is how to make all I/O devices and drivers 
 
 _p. 234_
 
-![Figure 3-7](../img/fig-3-7.png)
+![Figure 3-7](img/fig-3-7.png)
 
 _Figure 3-7. (a) Without a standard driver interface. (b) With a standard driver interface._
 
@@ -4614,7 +4614,7 @@ _p. 237_
 
 [Figure 3-8](#325-user-space-io-software) summarizes the I/O system, showing the layers and principal functions of each layer. Starting at the bottom, the layers are the hardware, interrupt handlers, device drivers, device-independent software, and the user processes.
 
-![Figure 3-8](../img/fig-3-8.png)
+![Figure 3-8](img/fig-3-8.png)
 
 _Figure 3-8. Layers of the I/O system and the main functions of each layer._
 
@@ -4694,7 +4694,7 @@ Holt (1972) showed how these four conditions can be modeled using directed graph
 
 _p. 241_
 
-![Figure 3-9](../img/fig-3-9.png)
+![Figure 3-9](img/fig-3-9.png)
 
 _Figure 3-9. Resource allocation graphs. (a) Holding a resource. (b) Requesting a resource. (c) Deadlock._
 
@@ -4702,7 +4702,7 @@ An arc from a process to a resource means that the process is currently blocked 
 
 Now let us see how resource graphs can be used. Imagine that we have three processes, _A_, _B_, and _C_, and three resources, _R_, _S_, and _T_. The requests and releases of the three processes are given in [Fig. 3-10](#332-principles-of-deadlock)(a)–(c). The operating system is free to run any unblocked process at any instant, so it could decide to run _A_ until _A_ finished all its work, then run _B_ to completion, and finally run _C_.
 
-![Figure 3-10](../img/fig-3-10.png)
+![Figure 3-10](img/fig-3-10.png)
 
 _Figure 3-10. An example of how deadlock occurs and how it can be avoided._
 
@@ -4780,7 +4780,7 @@ Only one condition is left. The circular wait can be eliminated in several ways.
 
 Another way to avoid the circular wait is to provide a global numbering of all the resources, as shown in [Fig. 3-11](#335-deadlock-prevention)(a). Now the rule is this: processes can request resources whenever they want to, but all requests must be made in numerical order. A process may request first a scanner and then a tape drive, but it may not request first a plotter and then a scanner.
 
-![Figure 3-11](../img/fig-3-11.png)
+![Figure 3-11](img/fig-3-11.png)
 
 _Figure 3-11. (a) Numerically ordered resources. (b) A resource graph._
 
@@ -4817,7 +4817,7 @@ A scheduling algorithm that can avoid deadlocks is due to Dijkstra (1965) and is
 
 _p. 248_
 
-![Figure 3-13](../img/fig-3-13.png)
+![Figure 3-13](img/fig-3-13.png)
 
 _Figure 3-13. Three resource allocation states: (a) Safe. (b) Safe. (c) Unsafe._
 
@@ -4835,7 +4835,7 @@ _p. 249_
 
 The above algorithm was described in terms of a single resource class (e.g., only tape drives or only printers, but not some of each). In [Fig. 3-14](#336-deadlock-avoidance) we see a model for dealing with two processes and two resources, for example, a printer and a plotter. The horizontal axis represents the number of instructions executed by process _A_. The vertical axis represents the number of instructions executed by process _B_. At *I*₁ _A_ requests a printer; at *I*₂ it needs a plotter. The printer and plotter are released at *I*₃ and *I*₄, respectively. Process _B_ needs the plotter from *I*₅ to *I*₇ and the printer from *I*₆ to *I*₈.
 
-![Figure 3-14](../img/fig-3-14.png)
+![Figure 3-14](img/fig-3-14.png)
 
 _Figure 3-14. Two process resource trajectories._
 
@@ -4855,7 +4855,7 @@ The important thing to see here is at point _t_ _B_ is requesting a resource. Th
 
 This graphical model is difficult to apply to the general case of an arbitrary number of processes and an arbitrary number of resource classes, each with multiple instances (e.g., two plotters, three tape drives). However, the banker’s algorithm can be generalized to do the job. [Figure 3-15](#336-deadlock-avoidance) shows how it works.
 
-![Figure 3-15](../img/fig-3-15.png)
+![Figure 3-15](img/fig-3-15.png)
 
 _Figure 3-15. The banker’s algorithm with multiple resources._
 
@@ -4965,7 +4965,7 @@ The MINIX 3 design principle of running components of the operating system as co
 
 _p. 257_
 
-![Figure 3-16](../img/fig-3-16.png)
+![Figure 3-16](img/fig-3-16.png)
 
 _Figure 3-16. Two ways of structuring user-system communication._
 
@@ -5247,7 +5247,7 @@ In contrast, with systems like MS-DOS, the user must specify the location of eac
 
 [Figure 3-20](#361-ram-disk-hardware-and-software) shows the idea behind a RAM disk. The RAM disk is split up into _n_ blocks, depending on how much memory has been allocated for it. Each block is the same size as the block size used on the real disks. When the driver receives a message to read or write a block, it just computes where in the RAM disk memory the requested block lies and reads from it or writes to it, instead of from or to a floppy or hard disk. Ultimately the system task is called to carry out the transfer. This is done by `phys_copy`, an assembly language procedure in the kernel that copies to or from the user program at the maximum speed of which the hardware is capable.
 
-![Figure 3-20](../img/fig-3-20.png)
+![Figure 3-20](img/fig-3-20.png)
 
 _Figure 3-20. A RAM disk._
 
@@ -5406,7 +5406,7 @@ _p. 282_
 
 Given this kind of data structure, we can improve upon the first-come, first-served scheduling algorithm. To see how, consider a disk with 40 cylinders. A request comes in to read a block on cylinder 11. While the seek to cylinder 11 is in progress, new requests come in for cylinders 1, 36, 16, 34, 9, and 12, in that order. They are entered into the table of pending requests, with a separate linked list for each cylinder. The requests are shown in [Fig. 3-21](#373-disk-software).
 
-![Figure 3-21](../img/fig-3-21.png)
+![Figure 3-21](img/fig-3-21.png)
 
 _Figure 3-21. Shortest Seek First (SSF) disk scheduling algorithm._
 
@@ -5424,7 +5424,7 @@ However, most elevators use a different algorithm to reconcile the conflicting g
 
 [Figure 3-22](#373-disk-software) shows the elevator algorithm using the same seven requests as [Fig. 3-21](#373-disk-software), assuming the direction bit was initially _UP_. The order in which the cylinders are serviced is 12, 16, 34, 36, 9, and 1, which yields arm motions of 1, 4, 18, 2, 27, and 8, for a total of 60 cylinders. In this case the elevator algorithm is slightly better than SSF, although it is usually worse. One nice property that the elevator algorithm has is that given any collection of requests, the upper bound on the total motion is fixed: it is just twice the number of cylinders.
 
-![Figure 3-22](../img/fig-3-22.png)
+![Figure 3-22](img/fig-3-22.png)
 
 _Figure 3-22. The elevator algorithm for scheduling disk requests._
 
@@ -5718,7 +5718,7 @@ Historically, terminals have come in a variety of forms. It is up to the termina
 
 From the operating system’s point of view, terminals can be divided into three broad categories based on how the operating system communicates with them as well as their actual hardware characteristics. The first category consists of memory mapped terminals, which consist of a keyboard and a display, both of which are hardwired to the computer. This model is used in all personal computers for the keyboard and the monitor. The second category consists of terminals that interface via a serial communication line using the RS-232 standard, most frequently over a modem. This model is still used on some mainframes, but PCs also have serial line interfaces. The third category consists of terminals that are connected to the computer via a network. This taxonomy is shown in [Fig. 3-24](#381-terminal-hardware).
 
-![Figure 3-24](../img/fig-3-24.png)
+![Figure 3-24](img/fig-3-24.png)
 
 _Figure 3-24. Terminal types._
 
@@ -5728,7 +5728,7 @@ _p. 304_
 
 The first broad category of terminals named in [Fig. 3-24](#381-terminal-hardware) consists of memory-mapped terminals. These are an integral part of the computers themselves, especially personal computers. They consist of a display and a keyboard. Memory-mapped displays are interfaced via a special memory called a **video RAM**, which forms part of the computer’s address space and is addressed by the CPU the same way as the rest of memory (see [Fig. 3-25](#381-terminal-hardware)).
 
-![Figure 3-25](../img/fig-3-25.png)
+![Figure 3-25](img/fig-3-25.png)
 
 _Figure 3-25. Memory-mapped terminals write directly into video RAM._
 
@@ -5742,7 +5742,7 @@ _p. 305_
 
 The original IBM PC had several modes for the screen. In the simplest one, it used a character-mapped display for the console. In [Fig. 3-26](#381-terminal-hardware)(a) we see a portion of the video RAM. Each character on the screen of [Fig. 3-26](#381-terminal-hardware)(b) occupied two characters in the RAM. The low-order character was the ASCII code for the character to be displayed. The high-order character was the attribute byte, which was used to specify the color, reverse video, blinking, and so on. The full screen of 25 by 80 characters required 4000 bytes of video RAM in this mode. All modern displays still support this mode of operation.
 
-![Figure 3-26](../img/fig-3-26.png)
+![Figure 3-26](img/fig-3-26.png)
 
 _Figure 3-26. (a) A video RAM image for the IBM monochrome display. The xs are attribute bytes. (b) The corresponding screen._
 
@@ -5758,7 +5758,7 @@ _p. 306_
 
 RS-232 terminals are devices containing a keyboard and a display that communicate using a serial interface, one bit at a time (see [Fig. 3-27](#381-terminal-hardware)). These terminals use a 9-pin or 25-pin connector, of which one pin is used for transmitting data, one pin is for receiving data, and one pin is ground. The other pins are for various control functions, most of which are not used. To send a character to an RS-232 terminal, the computer must transmit it 1 bit at a time, prefixed by a start bit, and followed by 1 or 2 stop bits to delimit the character. A parity bit which provides rudimentary error detection may also be inserted preceding the stop bits, although this is commonly required only for communication with mainframe systems. Common transmission rates are 14,400 and 56,000 bits/sec, the former being for fax and the latter for data. RS-232 terminals are commonly used to communicate with a remote computer using a modem and a telephone line.
 
-![Figure 3-27](../img/fig-3-27.png)
+![Figure 3-27](img/fig-3-27.png)
 
 _Figure 3-27. An RS-232 terminal communicates with a computer over a communication line, one bit at a time. The computer and the terminal are completely independent._
 
@@ -5806,7 +5806,7 @@ The other approach is to do the buffering directly in the terminal data structur
 
 [Figure 3-28](#382-terminal-software) shows the difference between these two methods.
 
-![Figure 3-28](../img/fig-3-28.png)
+![Figure 3-28](img/fig-3-28.png)
 
 _Figure 3-28. (a) Central buffer pool. (b) Dedicated buffer for each terminal._
 
@@ -5993,7 +5993,7 @@ When a user logs in on the system console, a shell is created for him with `/dev
 
 After sending the message, the shell blocks, waiting for the reply. (User processes execute only the `sendrec` primitive, which combines a `send` with a `receive` from the process sent to.)
 
-![Figure 3-33](../img/fig-3-33.png)
+![Figure 3-33](img/fig-3-33.png)
 
 _Figure 3-33. Read request from the keyboard when no characters are pending. FS is the file system. TTY is the terminal driver. The TTY receives a message for every keypress and queues scan codes as they are entered. Later these are interpreted and assembled into a buffer of ASCII codes which is copied to the user process._
 
@@ -6037,7 +6037,7 @@ _p. 322_
 
 We will complete our overview of terminal input by summarizing the events that occur when the terminal driver is first activated by a read request and when it is reactivated after receipt of keyboard input (see [Fig. 3-34](#383-overview-of-the-terminal-driver-in-minix-3)). In the first case, when a message comes in to the terminal driver requesting characters from the keyboard, the main procedure, `tty_task` (line [13740](src/drivers/tty/tty.c#L141)) calls `do_read` (line [13953](src/drivers/tty/tty.c#L354)) to handle the request. *Do_read* stores the parameters of the call in the keyboard’s entry in `tty_table`, in case there are insufficient characters buffered to satisfy the request. Then it calls `in_transfer` (line [14416](src/drivers/tty/tty.c#L817)) to get any input already waiting, and then `handle_events` (line [14358](src/drivers/tty/tty.c#L759)) which in turn calls (via the function pointer `(*tp->tty_devread)`) `kb_read` (line [15360](src/drivers/tty/keyboard.c#L161)) and then `in_transfer` once again, in order to try to milk the input stream for a few more characters.
 
-![Figure 3-34](../img/fig-3-34.png)
+![Figure 3-34](img/fig-3-34.png)
 
 _Figure 3-34. Input handling in the terminal driver. The left branch of the tree is taken to process a request to read characters. The right branch is taken when a keyboard message is sent to the driver before a user has requested input. [figure 3-X to be revised]_
 
@@ -6057,7 +6057,7 @@ _p. 324_
 
 When a process wants to print something, it generally calls `printf`. _Printf_ calls `write` to send a message to the file system. The message contains a pointer to the characters that are to be printed (not the characters themselves). The file system then sends a message to the terminal driver, which fetches them and copies them to the video RAM. [Figure 3-35](#383-overview-of-the-terminal-driver-in-minix-3) shows the main procedures involved in output.
 
-![Figure 3-35](../img/fig-3-35.png)
+![Figure 3-35](img/fig-3-35.png)
 
 *Figure 3-35. Major procedures used in terminal output. The dashed line indicates characters copied directly to `ramqueue` by `cons_write`.*
 
@@ -6156,7 +6156,7 @@ The source code for a keymap defines a large initialized array, and in the inter
 #define L(c)    ((c) | HASCAPS)           /* Add "Caps Lock has effect" attribute*/
 ```
 
-![Figure 3-37](../img/fig-3-37.png)
+![Figure 3-37](img/fig-3-37.png)
 
 _Figure 3-37. A few entries from a keymap source file._
 
@@ -6476,7 +6476,7 @@ The next group of variables are used to hold various states that must be remembe
 
 The keyboard interrupt service routine is `kbd_interrupt` (line [15335](src/drivers/tty/keyboard.c#L136)), called whenever a key is pressed or released. It calls `scode` to get the scan code from the keyboard controller chip. The most significant bit of the scan code is set when a key release causes the interrupt, such codes could be ignored unless they were one of the modifier keys. However, in the interest of doing as little as possible in order to service an interrupt as quickly as possible, all raw scan codes are placed in the circular buffer and the `tp->tty_events` flag for the current console is raised (line [15350](src/drivers/tty/keyboard.c#L151)). For purposes of this discussion we will assume, as we did earlier, that no `select` calls have been made, and that `kbd_interrupt` returns immediately after this. [Figure 3-41](#385-implementation-of-the-keyboard-driver) shows scan codes in the buffer for a short line of input that contains two upper case characters, each preceded by the scan code for depression of a shift key and followed by the code for the release of the shift key. Initially codes for both key presses and releases are stored.
 
-![Figure 3-41](../img/fig-3-41.png)
+![Figure 3-41](img/fig-3-41.png)
 
 _Figure 3-41. Scan codes in the input buffer, with corresponding key actions below, for a line of text entered at the keyboard. L and R represent the left and right Shift keys. + and − indicate a key press and a key release. The code for a release is 128 more than the code for a press of the same key._
 
@@ -6619,7 +6619,7 @@ We have mentioned `flush` (line [16259](src/drivers/tty/console.c#L360)) several
 
 [Figure 3-44](#386-implementation-of-the-display-driver) shows how escape sequence handling can be represented as a finite state machine. This is implemented by `parse_escape` (line [16293](src/drivers/tty/console.c#L394)) which is called at the start of `out_char` if `cons->c_esc_state` is nonzero. An ESC itself is detected by `out_char` and makes `cons->c_esc_state` equal to 1. When the next character is received, `parse_escape` prepares for further processing by putting a `"\0"` in `cons->c_esc_intro`, a pointer to the start of the array of parameters, `cons->c_esc_parmv[0]` into `cons->c_esc_parmp`, and zeroes into the parameter array itself. Then the first character directly following the ESC is examined—valid values are either “[” or “M”. In the first case the “[” is copied to `cons->c_esc_intro` and the state is advanced to 2. In the second case, `do_escape` is called to carry out the action, and the escape state is reset to zero. If the first character after the ESC is not one of the valid ones, it is ignored and succeeding characters are once again displayed normally.
 
-![Figure 3-44](../img/fig-3-44.png)
+![Figure 3-44](img/fig-3-44.png)
 
 _Figure 3-44. Finite state machine for processing escape sequences._
 
@@ -6834,7 +6834,7 @@ The simplest possible memory management scheme is to run just one program at a t
 
 _p. 375_
 
-![Figure 4-1](../img/fig-4-1.png)
+![Figure 4-1](img/fig-4-1.png)
 
 _Figure 4-1. Three simple ways of organizing memory with an operating system and one user process. Other possibilities also exist._
 
@@ -6848,7 +6848,7 @@ The easiest way to achieve multiprogramming is simply to divide memory up into _
 
 When a job arrives, it can be put into the input queue for the smallest partition large enough to hold it. Since the partitions are fixed in this scheme, any space in a partition not used by a job is wasted while that job runs. In [Fig. 4-2](#412-multiprogramming-with-fixed-partitions)(a) we see how this system of fixed partitions and separate input queues looks.
 
-![Figure 4-2](../img/fig-4-2.png)
+![Figure 4-2](img/fig-4-2.png)
 
 _Figure 4-2. (a) Fixed memory partitions with separate input queues for each partition. (b) Fixed memory partitions with a single input queue._
 
@@ -6898,7 +6898,7 @@ Two general approaches to memory management can be used, depending (in part) on 
 
 The operation of a swapping system is illustrated in [Fig. 4-3](#42-swapping). Initially, only process _A_ is in memory. Then processes _B_ and _C_ are created or swapped in from disk. In [Fig. 4-3](#42-swapping)(d) _A_ is swapped out to disk. Then _D_ comes in and _B_ goes out. Finally _A_ comes in again. Since _A_ is now at a different location, addresses contained in it must be relocated, either by software when it is swapped in or (more likely) by hardware during program execution.
 
-![Figure 4-3](../img/fig-4-3.png)
+![Figure 4-3](img/fig-4-3.png)
 
 _Figure 4-3. Memory allocation changes as processes come into memory and leave it. The shaded regions are unused memory._
 
@@ -6914,7 +6914,7 @@ If, however, processes’ data segments can grow, for example, by dynamically al
 
 If it is expected that most processes will grow as they run, it is probably a good idea to allocate a little extra memory whenever a process is swapped in or moved, to reduce the overhead associated with moving or swapping processes that no longer fit in their allocated memory. However, when swapping processes to disk, only the memory actually in use should be swapped; it is wasteful to swap the extra memory as well. In [Fig. 4-4](#42-swapping)(a) we see a memory configuration in which space for growth has been allocated to two processes.
 
-![Figure 4-4](../img/fig-4-4.png)
+![Figure 4-4](img/fig-4-4.png)
 
 _Figure 4-4. (a) Allocating space for a growing data segment. (b) Allocating space for a growing stack and a growing data segment._
 
@@ -6928,7 +6928,7 @@ When memory is assigned dynamically, the operating system must manage it. In gen
 
 With a bitmap, memory is divided up into allocation units, perhaps as small as a few words and perhaps as large as several kilobytes. Corresponding to each allocation unit is a bit in the bitmap, which is 0 if the unit is free and 1 if it is occupied (or vice versa). [Figure 4-5](#421-memory-management-with-bitmaps) shows part of memory and the corresponding bitmap.
 
-![Figure 4-5](../img/fig-4-5.png)
+![Figure 4-5](img/fig-4-5.png)
 
 _Figure 4-5. (a) A part of memory with five processes and three holes. The tick marks show the memory allocation units. The shaded regions (0 in the bitmap) are free. (b) The corresponding bitmap. (c) The same information as a list._
 
@@ -6946,7 +6946,7 @@ In this example, the segment list is kept sorted by address. Sorting this way ha
 
 _p. 382_
 
-![Figure 4-6](../img/fig-4-6.png)
+![Figure 4-6](img/fig-4-6.png)
 
 _Figure 4-6. Four neighbor combinations for the terminating process, X._
 
@@ -6998,13 +6998,13 @@ _p. 385_
 
 These program-generated addresses are called **virtual addresses** and form the **virtual address space**. On computers without virtual memory, the virtual address is put directly onto the memory bus and causes the physical memory word with the same address to be read or written. When virtual memory is used, the virtual addresses do not go directly to the memory bus. Instead, they go to an **MMU** (**Memory Management Unit**) that maps the virtual addresses onto the physical memory addresses as illustrated in [Fig. 4-7](#431-paging).
 
-![Figure 4-7](../img/fig-4-7.png)
+![Figure 4-7](img/fig-4-7.png)
 
 _Figure 4-7. The position and function of the MMU. Here the MMU is shown as being a part of the CPU chip because it commonly is nowadays. However, logically it could be a separate chip and was in years gone by._
 
 A very simple example of how this mapping works is shown in [Fig. 4-8](#431-paging). In this example, we have a computer that can generate 16-bit addresses, from 0 up to 64K. These are the virtual addresses. This computer, however, has only 32 KB of physical memory, so although 64-KB programs can be written, they cannot be loaded into memory in their entirety and run. A complete copy of a program’s memory image, up to 64 KB, must be present on the disk, however, so that pieces can be brought in as needed.
 
-![Figure 4-8](../img/fig-4-8.png)
+![Figure 4-8](img/fig-4-8.png)
 
 _Figure 4-8. The relation between virtual addresses and physical memory addresses is given by the page table._
 
@@ -7052,7 +7052,7 @@ _p. 387_
 
 Now let us look inside the MMU to see how it works and why we have chosen to use a page size that is a power of 2. In [Fig. 4-9](#431-paging) we see an example of a virtual address, 8196 (0010000000000100 in binary), being mapped using the MMU map of [Fig. 4-8](#431-paging). The incoming 16-bit virtual address is split into a 4-bit page number and a 12-bit offset. With 4 bits for the page number, we can have 16 pages, and with 12 bits for the offset, we can address all 4096 bytes within a page.
 
-![Figure 4-9](../img/fig-4-9.png)
+![Figure 4-9](img/fig-4-9.png)
 
 _Figure 4-9. The internal operation of the MMU with 16 4-KB pages._
 
@@ -7090,7 +7090,7 @@ At the other extreme, the page table can be entirely in main memory. All the har
 
 To get around the problem of having to store huge page tables in memory all the time, many computers use a multilevel page table. A simple example is shown in [Fig. 4-10](#432-page-tables). In [Fig. 4-10](#432-page-tables)(a) we have a 32-bit virtual address that is partitioned into a 10-bit _PT1_ field, a 10-bit _PT2_ field, and a 12-bit _Offset_ field. Since offsets are 12 bits, pages are 4 KB, and there are a total of 2²⁰ of them.
 
-![Figure 4-10](../img/fig-4-10.png)
+![Figure 4-10](img/fig-4-10.png)
 
 _Figure 4-10. (a) A 32-bit address with two page table fields. (b) Two-level page tables._
 
@@ -7114,7 +7114,7 @@ The two-level page table system of [Fig. 4-10](#432-page-tables) can be expanded
 
 Let us now turn from the structure of the page tables in the large, to the details of a single page table entry. The exact layout of an entry is highly machine dependent, but the kind of information present is roughly the same from machine to machine. In [Fig. 4-11](#432-page-tables) we give a sample page table entry. The size varies from computer to computer, but 32 bits is a common size. The most important field is the _page frame number_. After all, the goal of the page mapping is to locate this value. Next to it we have the _present/absent_ bit. If this bit is 1, the entry is valid and can be used. If it is 0, the virtual page to which the entry belongs is not currently in memory. Accessing a page table entry with this bit set to 0 causes a page fault.
 
-![Figure 4-11](../img/fig-4-11.png)
+![Figure 4-11](img/fig-4-11.png)
 
 _Figure 4-11. A typical page table entry._
 
@@ -7188,7 +7188,7 @@ Although inverted page tables save vast amounts of space, at least when the virt
 
 The way out of this dilemma is to use the TLB. If the TLB can hold all of the heavily used pages, translation can happen just as fast as with regular page tables. On a TLB miss, however, the inverted page table has to be searched in software. One feasible way to accomplish this search is to have a hash table hashed on the virtual address. All the virtual pages currently in memory that have the same hash value are chained together, as shown in [Fig. 4-13](#434-inverted-page-tables). If the hash table has as many slots as the machine has physical pages, the average chain will be only one entry long, greatly speeding up the mapping. Once the page frame number has been found, the new (virtual, physical) pair is entered into the TLB and the faulting instruction restarted.
 
-![Figure 4-13](../img/fig-4-13.png)
+![Figure 4-13](img/fig-4-13.png)
 
 _Figure 4-13. Comparison of a traditional page table with an inverted page table._
 
@@ -7259,7 +7259,7 @@ A simple modification to FIFO that avoids the problem of throwing out a heavily 
 
 The operation of this algorithm, called **second chance**, is shown in [Fig. 4-14](#444-the-second-chance-page-replacement-algorithm). In [Fig. 4-14](#444-the-second-chance-page-replacement-algorithm)(a) we see pages _A_ through _H_ kept on a linked list and sorted by the time they arrived in memory.
 
-![Figure 4-14](../img/fig-4-14.png)
+![Figure 4-14](img/fig-4-14.png)
 
 _Figure 4-14. Operation of second chance. (a) Pages sorted in FIFO order. (b) Page list if a page fault occurs at time 20 and A has its R bit set. The numbers above the pages are their loading times._
 
@@ -7273,7 +7273,7 @@ _p. 400_
 
 Although second chance is a reasonable algorithm, it is unnecessarily inefficient because it is constantly moving pages around on its list. A better approach is to keep all the page frames on a circular list in the form of a clock, as shown in [Fig. 4-15](#445-the-clock-page-replacement-algorithm). A hand points to the oldest page.
 
-![Figure 4-15](../img/fig-4-15.png)
+![Figure 4-15](img/fig-4-15.png)
 
 _Figure 4-15. The clock page replacement algorithm._
 
@@ -7297,7 +7297,7 @@ Now let us look at a second hardware LRU algorithm. For a machine with _n_ page 
 
 After page 0 is referenced, we have the situation of [Fig. 4-16](#446-the-least-recently-used-lru-page-replacement-algorithm)(a). After page 1 is referenced, we have the situation of [Fig. 4-16](#446-the-least-recently-used-lru-page-replacement-algorithm)(b), and so forth.
 
-![Figure 4-16](../img/fig-4-16.png)
+![Figure 4-16](img/fig-4-16.png)
 
 _Figure 4-16. LRU using a matrix when pages are referenced in the order 0, 1, 2, 3, 2, 1, 0, 3, 2, 3._
 
@@ -7315,7 +7315,7 @@ Fortunately, a small modification to NFU makes it able to simulate LRU quite wel
 
 _p. 403_
 
-![Figure 4-17](../img/fig-4-17.png)
+![Figure 4-17](img/fig-4-17.png)
 
 _Figure 4-17. The aging algorithm simulates LRU in software. Shown are six pages for five clock ticks. The five clock ticks are represented by (a) to (e)._
 
@@ -7347,7 +7347,7 @@ Therefore, many paging systems try to keep track of each process’ working set 
 
 It has long been known that most programs do not reference their address space uniformly. Instead the references tend to cluster on a small number of pages. A memory reference may fetch an instruction, it may fetch data, or it may store data. At any instant of time, _t_, there exists a set consisting of all the pages used by the _k_ most recent memory references. This set, _w_(_k_, _t_), is the working set. Because a larger value of _k_ means looking further into the past, the number of pages counted as part of the working set cannot decrease as _k_ is made larger. So _w_(_k_, _t_) is a monotonically nondecreasing function of _k_. The limit of _w_(_k_, _t_) as _k_ becomes large is finite because a program cannot reference more pages than its address space contains, and few programs will use every single page. [Figure 4-18](#451-the-working-set-model) depicts the size of the working set as a function of _k_.
 
-![Figure 4-18](../img/fig-4-18.png)
+![Figure 4-18](img/fig-4-18.png)
 
 _Figure 4-18. The working set is the set of pages used by the k most recent memory references. The function w(k, t) is the size of the working set at time t._
 
@@ -7365,7 +7365,7 @@ In the preceding sections we have discussed several algorithms for choosing a pa
 
 Take a look at [Fig. 4-19](#452-local-versus-global-allocation-policies)(a). In this figure, three processes, _A_, _B_, and _C_, make up the set of runnable processes. Suppose _A_ gets a page fault. Should the page replacement algorithm try to find the least recently used page considering only the six pages currently allocated to _A_, or should it consider all the pages in memory? If it looks only at _A_’s pages, the page with the lowest age value is _A5_, so we get the situation of [Fig. 4-19](#452-local-versus-global-allocation-policies)(b).
 
-![Figure 4-19](../img/fig-4-19.png)
+![Figure 4-19](img/fig-4-19.png)
 
 _Figure 4-19. Local versus global page replacement. (a) Original configuration. (b) Local page replacement. (c) Global page replacement._
 
@@ -7385,7 +7385,7 @@ For a large class of page replacement algorithms, including LRU, it is known tha
 
 _p. 408_
 
-![Figure 4-20](../img/fig-4-20.png)
+![Figure 4-20](img/fig-4-20.png)
 
 _Figure 4-20. Page fault rate as a function of the number of page frames assigned._
 
@@ -7451,7 +7451,7 @@ _p. 411_
 
 Each of the first four tables grows continuously as compilation proceeds. The last one grows and shrinks in unpredictable ways during compilation. In a one-dimensional memory, these five tables would have to be allocated contiguous chunks of virtual address space, as in [Fig. 4-21](#46-segmentation).
 
-![Figure 4-21](../img/fig-4-21.png)
+![Figure 4-21](img/fig-4-21.png)
 
 _Figure 4-21. In a one-dimensional address space with growing tables, one table may bump into another._
 
@@ -7467,7 +7467,7 @@ A straightforward and extremely general solution is to provide the machine with 
 
 Because each segment constitutes a separate address space, different segments can grow or shrink independently, without affecting each other. If a stack in a certain segment needs more address space to grow, it can have it, because there is nothing else in its address space to bump into. Of course, a segment can fill up but segments are usually very large, so this occurrence is rare. To specify an address in this segmented or two-dimensional memory, the program must supply a two-part address, a segment number, and an address within the segment. [Figure 4-22](#46-segmentation) illustrates a segmented memory being used for the compiler tables discussed earlier. Five independent segments are shown here.
 
-![Figure 4-22](../img/fig-4-22.png)
+![Figure 4-22](img/fig-4-22.png)
 
 _Figure 4-22. A segmented memory allows each table to grow or shrink independently of the other tables._
 
@@ -7525,7 +7525,7 @@ The implementation of segmentation differs from paging in an essential way: page
 
 _p. 415_
 
-![Figure 4-24](../img/fig-4-24.png)
+![Figure 4-24](img/fig-4-24.png)
 
 _Figure 4-24. (a)–(d) Development of checkerboarding. (e) Removal of the checkerboarding by compaction._
 
@@ -7539,7 +7539,7 @@ The heart of the Pentium virtual memory consists of two tables, the **LDT** (**L
 
 To access a segment, a Pentium program first loads a selector for that segment into one of the machine’s six segment registers. During execution, the CS register holds the selector for the code segment and the DS register holds the selector for the data segment. The other segment registers are less important. Each selector is a 16-bit number, as shown in [Fig. 4-25](#462-segmentation-with-paging-the-intel-pentium).
 
-![Figure 4-25](../img/fig-4-25.png)
+![Figure 4-25](img/fig-4-25.png)
 
 _Figure 4-25. A Pentium selector._
 
@@ -7551,7 +7551,7 @@ _p. 416_
 
 At the time a selector is loaded into a segment register, the corresponding descriptor is fetched from the LDT or GDT and stored in microprogram registers, so it can be accessed quickly. A descriptor consists of 8 bytes, including the segment’s base address, size, and other information, as depicted in [Fig. 4-26](#462-segmentation-with-paging-the-intel-pentium).
 
-![Figure 4-26](../img/fig-4-26.png)
+![Figure 4-26](img/fig-4-26.png)
 
 _Figure 4-26. Pentium code segment descriptor. Data segments differ slightly._
 
@@ -7565,7 +7565,7 @@ _p. 417_
 
 Assuming that the segment is in memory and the offset is in range, the Pentium then adds the 32-bit _base_ field in the descriptor to the offset to form what is called a **linear address**, as shown in [Fig. 4-27](#462-segmentation-with-paging-the-intel-pentium). The _base_ field is broken up into three pieces and spread all over the descriptor for compatibility with the 286, in which the _base_ is only 24 bits. In effect, the _base_ field allows each segment to start at an arbitrary place within the 32-bit linear address space.
 
-![Figure 4-27](../img/fig-4-27.png)
+![Figure 4-27](img/fig-4-27.png)
 
 _Figure 4-27. Conversion of a (selector, offset) pair to a linear address._
 
@@ -7575,7 +7575,7 @@ On the other hand, if paging is enabled, the linear address is interpreted as a 
 
 Each running program has a **page directory** consisting of 1024 32-bit entries. It is located at an address pointed to by a global register. Each entry in this directory points to a page table also containing 1024 32-bit entries. The page table entries point to page frames. The scheme is shown in [Fig. 4-28](#462-segmentation-with-paging-the-intel-pentium).
 
-![Figure 4-28](../img/fig-4-28.png)
+![Figure 4-28](img/fig-4-28.png)
 
 _Figure 4-28. Mapping of a linear address onto a physical address._
 
@@ -7601,7 +7601,7 @@ All in all, one has to give credit to the Pentium designers. Given the conflicti
 
 Although we have covered the complete architecture of the Pentium virtual memory, albeit briefly, it is worth saying a few words about protection, since this subject is intimately related to the virtual memory. The Pentium supports four protection levels with level 0 being the most privileged and level 3 the least. These are shown in [Fig. 4-29](#462-segmentation-with-paging-the-intel-pentium). At each instant, a running program is at a certain level, indicated by a 2-bit field in its PSW. Each segment in the system also has a level.
 
-![Figure 4-29](../img/fig-4-29.png)
+![Figure 4-29](img/fig-4-29.png)
 
 _Figure 4-29. Protection on the Pentium._
 
@@ -7663,7 +7663,7 @@ Memory is also released whenever a process terminates, either by exiting or by b
 
 [Figure 4-30](#471-memory-layout) shows memory allocation during a `fork` and an `exec`. In [Fig. 4-30](#471-memory-layout)(a) we see two processes, _A_ and _B_, in memory. If _A_ forks, we get the situation of [Fig. 4-30](#471-memory-layout)(b). The child is an exact copy of _A_. If the child now execs the file _C_, the memory looks like [Fig. 4-30](#471-memory-layout)(c). The child’s image is replaced by _C_.
 
-![Figure 4-30](../img/fig-4-30.png)
+![Figure 4-30](img/fig-4-30.png)
 
 *Figure 4-30. Memory allocation. (a) Originally. (b) After a `fork`. (c) After the child does an `exec`. The shaded regions are unused memory. The process is a common I&D one.*
 
@@ -7681,7 +7681,7 @@ What has been said so far applies to programs that have been compiled with combi
 
 _p. 424_
 
-![Figure 4-31](../img/fig-4-31.png)
+![Figure 4-31](img/fig-4-31.png)
 
 _Figure 4-31. (a) A program as stored in a disk file. (b) Internal memory layout for a single process. In both parts of the figure the lowest disk or memory address is at the bottom and the highest address is at the top._
 
@@ -7781,7 +7781,7 @@ The PM’s process table is called `mproc` and its definition is given in [`src/
 
 The method used for recording memory allocation is shown in [Fig. 4-33](#473-process-manager-data-structures-and-algorithms). In this figure we have a process with 3 KB of text, 4 KB of data, a gap of 1 KB, and then a 2-KB stack, for a total memory allocation of 10 KB. In [Fig. 4-33](#473-process-manager-data-structures-and-algorithms)(b) we see what the virtual, physical, and length fields for each of the three segments are, assuming that the process does not have separate I and D space. In this model, the text segment is always empty, and the data segment contains both text and data. When a process references virtual address 0, either to jump to it or to read it (i.e., as instruction space or as data space), physical address 0x32000 (in decimal, 200K) will be used. This address is at click 0xc8.
 
-![Figure 4-33](../img/fig-4-33.png)
+![Figure 4-33](img/fig-4-33.png)
 
 _Figure 4-33. (a) A process in memory. (b) Its memory representation for combined I and D space. (c) Its memory representation for separate I and D space._
 
@@ -7805,7 +7805,7 @@ The contents of the data and stack areas belonging to a process may change as th
 
 _p. 431_
 
-![Figure 4-34](../img/fig-4-34.png)
+![Figure 4-34](img/fig-4-34.png)
 
 _Figure 4-34. (a) The memory map of a separate I and D space process, as in the previous figure. (b) The layout in memory after a second process starts, executing the same program image with shared text. (c) The memory map of the second process._
 
@@ -7937,7 +7937,7 @@ to the library procedure. The contents of the two pointer arrays are shown in [F
 
 _p. 436_
 
-![Figure 4-38](../img/fig-4-38.png)
+![Figure 4-38](img/fig-4-38.png)
 
 _Figure 4-38. (a) The arrays passed to execve. (b) The stack built by execve. (c) The stack after relocation by the PM. (d) The stack as it appears to main at the start of execution._
 
@@ -8072,7 +8072,7 @@ Although the final stage of sending a signal is done by the system task, this is
 
 _p. 443_
 
-![Figure 4-43](../img/fig-4-43.png)
+![Figure 4-43](img/fig-4-43.png)
 
 _Figure 4-43. The stack of a process (above) and its stackframe in the process table (below) corresponding to phases in handling a signal. (a) State as process is taken out of execution. (b) State as handler begins execution. (c) State while sigreturn is executing. (d) State after sigreturn completes execution._
 
@@ -8318,7 +8318,7 @@ Whether the process is completely eliminated or made into a zombie, the final ac
 
 _p. 457_
 
-![Figure 4-45](../img/fig-4-45.png)
+![Figure 4-45](img/fig-4-45.png)
 
 _Figure 4-45. (a) The situation as process 12 is about to exit. (b) The situation after it has exited._
 
@@ -8394,7 +8394,7 @@ and the shebang line of the script indicates it is to be interpreted by the Bour
 #! /bin/sh
 ```
 
-![Figure 4-46](../img/fig-4-46.png)
+![Figure 4-46](img/fig-4-46.png)
 
 *Figure 4-46. (a) Arrays passed to execve and the stack created when a script is executed. (b) After processing by patch_stack, the arrays and the stack look like this. The script name is passed to the program which interprets the script.*
 
@@ -8471,7 +8471,7 @@ The default action of the `SIGALRM` signal is to kill the process if it is not c
 
 _p. 466_
 
-![Figure 4-48](../img/fig-4-48.png)
+![Figure 4-48](img/fig-4-48.png)
 
 _Figure 4-48. Messages for an alarm. The most important are: (1) User does alarm. (3) PM asks system task to set timer. (6) Clock tells PM time has expired. (7) PM requests signal to user. (9) Handler terminates with call to sigreturn. See text for details._
 
@@ -8487,7 +8487,7 @@ First we will look at the processing of signals that are eligible to be caught (
 
 Next, space is allocated on the process’ stack. [Figure 4-49](#486-implementation-of-signal-handling) shows the structure that is put on the stack. The `sigcontext` portion is put on the stack to preserve it for later restoration, since the corresponding structure in the process table itself is altered in preparation for execution of the signal handler. The `sigframe` part provides a return address for the signal handler and data needed by `sigreturn` to complete restoration of the process’ state when the handler is done. The return address and frame pointer are not actually used by any part of MINIX 3. They are there to fool a debugger if anyone should ever try to trace execution of a signal handler.
 
-![Figure 4-49](../img/fig-4-49.png)
+![Figure 4-49](img/fig-4-49.png)
 
 _Figure 4-49. The sigcontext and sigframe structures pushed on the stack to prepare for a signal handler. The processor registers are a copy of the stackframe used during a context switch._
 
@@ -8852,7 +8852,7 @@ Some might think it odd that Microsoft chose to make common extensions invisible
 
 Files can be structured in any one of several ways. Three common possibilities are depicted in [Fig. 5-2](#512-file-structure). The file in [Fig. 5-2](#512-file-structure)(a) is just an unstructured sequence of bytes. In effect, the operating system does not know or care what is in the file. All it sees are bytes. Any meaning must be imposed by user-level programs. Both UNIX and Windows 98 use this approach.
 
-![Figure 5-2](../img/fig-5-2.png)
+![Figure 5-2](img/fig-5-2.png)
 
 _Figure 5-2. Three kinds of files. (a) Byte sequence. (b) Record sequence. (c) Tree._
 
@@ -8878,7 +8878,7 @@ The great advantage of ASCII files is that they can be displayed and printed as 
 
 For example, in [Fig. 5-3](#513-file-types)(a) we see a simple executable binary file taken from an early version of UNIX. Although technically the file is just a sequence of bytes, the operating system will only execute a file if it has the proper format. It has five sections: header, text, data, relocation bits, and symbol table. The header starts with a so-called **magic number**, identifying the file as an executable file (to prevent the accidental execution of a file not in this format). Then come the sizes of the various pieces of the file, the address at which execution starts, and some flag bits. Following the header are the text and data of the program itself. These are loaded into memory and relocated using the relocation bits. The symbol table is used for debugging.
 
-![Figure 5-3](../img/fig-5-3.png)
+![Figure 5-3](img/fig-5-3.png)
 
 _Figure 5-3. (a) An executable file. (b) An archive._
 
@@ -8985,7 +8985,7 @@ To keep track of files, file systems normally have **directories** or **folders*
 
 A directory typically contains a number of entries, one per file. One possibility is shown in [Fig. 5-5](#521-simple-directories)(a), in which each entry contains the file name, the file attributes, and the disk addresses where the data are stored. Another possibility is shown in [Fig. 5-5](#521-simple-directories)(b). Here a directory entry holds the file name and a pointer to another data structure where the attributes and disk addresses are found. Both of these systems are commonly used.
 
-![Figure 5-5](../img/fig-5-5.png)
+![Figure 5-5](img/fig-5-5.png)
 
 _Figure 5-5. (a) Attributes in the directory entry. (b) Attributes elsewhere._
 
@@ -8993,7 +8993,7 @@ When a file is opened, the operating system searches its directory until it find
 
 The number of directories varies from system to system. The simplest form of directory system is a single directory containing all files for all users, as illustrated in [Fig. 5-6](#521-simple-directories)(a). On early personal computers, this single-directory system was common, in part because there was only one user.
 
-![Figure 5-6](../img/fig-5-6.png)
+![Figure 5-6](img/fig-5-6.png)
 
 _Figure 5-6. Three file system designs. (a) Single directory shared by all users. (b) One directory per user. (c) Arbitrary tree per user. The letters indicate the directory or file’s owner._
 
@@ -9058,7 +9058,7 @@ Most operating systems that support a hierarchical directory system have two spe
 cp ../lib/dictionary .
 ```
 
-![Figure 5-7](../img/fig-5-7.png)
+![Figure 5-7](img/fig-5-7.png)
 
 _Figure 5-7. A UNIX directory tree._
 
@@ -9134,7 +9134,7 @@ Also, what we say here is not limited to electromechanical disk devices. A devic
 
 Other than starting with a boot block, the layout of a disk partition varies considerably from file system to file system. A UNIX-like file system will contain some of the items shown in [Fig. 5-8](#531-file-system-layout). The first one is the **superblock**. It contains all the key parameters about the file system and is read into memory when the computer is booted or the file system is first touched.
 
-![Figure 5-8](../img/fig-5-8.png)
+![Figure 5-8](img/fig-5-8.png)
 
 _Figure 5-8. A possible file system layout._
 
@@ -9162,7 +9162,7 @@ As we mentioned in [Chap. 1](#1-introduction), history may repeat itself in comp
 
 The second method for storing files is to keep each one as a linked list of disk blocks, as shown in [Fig. 5-9](#532-implementing-files). The first word of each block is used as a pointer to the next one. The rest of the block is for data.
 
-![Figure 5-9](../img/fig-5-9.png)
+![Figure 5-9](img/fig-5-9.png)
 
 _Figure 5-9. Storing a file as a linked list of disk blocks._
 
@@ -9178,7 +9178,7 @@ Also, the amount of data storage in a block is no longer a power of two because 
 
 Both disadvantages of the linked list allocation can be eliminated by taking the pointer word from each disk block and putting it in a table in memory. [Figure 5-10](#532-implementing-files) shows what the table looks like for the example of [Fig. 5-9](#532-implementing-files). In both figures, we have two files. File _A_ uses disk blocks 4, 7, 2, 10, and 12, in that order, and file _B_ uses disk blocks 6, 3, 11, and 14, in that order. Using the table of [Fig. 5-10](#532-implementing-files), we can start with block 4 and follow the chain all the way to the end. The same can be done starting with block 6. Both chains are terminated with a special marker (e.g., −1) that is not a valid block number. Such a table in main memory is called a **FAT** (**File Allocation Table**).
 
-![Figure 5-10](../img/fig-5-10.png)
+![Figure 5-10](img/fig-5-10.png)
 
 _Figure 5-10. Linked list allocation using a file allocation table in main memory._
 
@@ -9192,7 +9192,7 @@ The primary disadvantage of this method is that the entire table must be in memo
 
 Our last method for keeping track of which blocks belong to which file is to associate with each file a data structure called an **i-node** (**index-node**), which lists the attributes and disk addresses of the file’s blocks. A simple example is depicted in [Fig. 5-11](#532-implementing-files). Given the i-node, it is then possible to find all the blocks of the file. The big advantage of this scheme over linked files using an in-memory table is that the i-node need only be in memory when the corresponding file is open. If each i-node occupies _n_ bytes and a maximum of _k_ files may be open at once, the total memory occupied by the array holding the i-nodes for the open files is only _kn_ bytes. Only this much space need be reserved in advance.
 
-![Figure 5-11](../img/fig-5-11.png)
+![Figure 5-11](img/fig-5-11.png)
 
 _Figure 5-11. An i-node with three levels of indirect blocks._
 
@@ -9218,7 +9218,7 @@ For systems that use i-nodes, another possibility for storing the attributes is 
 
 In [Chap. 1](#1-introduction) we briefly mentioned **links** between files, which make it easy for several users working together on a project to share files. [Figure 5-12](#533-implementing-directories) shows the file system of [Fig. 5-6](#521-simple-directories)(c) again, only with one of _C_’s files now present in one of _B_’s directories as well.
 
-![Figure 5-12](../img/fig-5-12.png)
+![Figure 5-12](img/fig-5-12.png)
 
 _Figure 5-12. File system containing a shared file._
 
@@ -9234,7 +9234,7 @@ An alternative way to share files is to create a new kind of file whose data is 
 
 The file system of the original release of Windows 95 was identical to the MS-DOS file system, but a second release added support for longer file names and bigger files. We will refer to this as the Windows 98 file system, even though it is found on some Windows 95 systems. Two types of directory entry exist in Windows 98. We will call the first one, shown in [Fig. 5-13](#533-implementing-directories), a base entry.
 
-![Figure 5-13](../img/fig-5-13.png)
+![Figure 5-13](img/fig-5-13.png)
 
 _Figure 5-13. A Windows 98 base directory entry._
 
@@ -9246,7 +9246,7 @@ The _Attributes_ field of each long name entry contains the value 0x0F, which is
 
 _p. 506_
 
-![Figure 5-14](../img/fig-5-14.png)
+![Figure 5-14](img/fig-5-14.png)
 
 _Figure 5-14. An entry for (part of) a long file name in Windows 98._
 
@@ -9256,7 +9256,7 @@ If this seems rather complex, well, it is. Providing backward compatibility so a
 
 The traditional UNIX directory structure is extremely simple, as shown in [Fig. 5-15](#533-implementing-directories). Each entry contains just a file name and its i-node number. All the information about the type, size, times, ownership, and disk blocks is contained in the i-node. Some UNIX systems have a different layout, but in all cases, a directory entry ultimately contains only an ASCII string and an i-node number.
 
-![Figure 5-15](../img/fig-5-15.png)
+![Figure 5-15](img/fig-5-15.png)
 
 _Figure 5-15. A Version 7 UNIX directory entry._
 
@@ -9266,7 +9266,7 @@ _p. 507_
 
 The file system looks up the first component of the path, `usr`, in the root directory to find the i-node number of the file `/usr/`. Locating an i-node from its number is straightforward, since each one has a fixed location relative to the first one. From this i-node, the system locates the directory for `/usr/` and looks up the next component, `ast`, in it. When it has found the entry for `ast`, it has the i-node for the directory `/usr/ast/`. From this i-node it can find the directory itself and look up `mbox`. The i-node for this file is then read into memory and kept there until the file is closed. The lookup process is illustrated in [Fig. 5-16](#533-implementing-directories).
 
-![Figure 5-16](../img/fig-5-16.png)
+![Figure 5-16](img/fig-5-16.png)
 
 _Figure 5-16. The steps in looking up /usr/ast/mbox._
 
@@ -9306,7 +9306,7 @@ As an example, consider a disk with 131,072 bytes/track, a rotation time of 8.33
 
 The solid curve of [Fig. 5-17](#534-disk-space-management) shows the data rate for such a disk as a function of block size.
 
-![Figure 5-17](../img/fig-5-17.png)
+![Figure 5-17](img/fig-5-17.png)
 
 _Figure 5-17. The solid curve (left-hand scale) gives the data rate of a disk. The dashed curve (right-hand scale) gives the disk space efficiency. All files are 2 KB._
 
@@ -9330,7 +9330,7 @@ What the curves show, however, is that performance and space utilization are inh
 
 Once a block size has been chosen, the next issue is how to keep track of free blocks. Two methods are widely used, as shown in [Fig. 5-18](#534-disk-space-management). The first one consists of using a linked list of disk blocks, with each block holding as many free disk block numbers as will fit. With a 1-KB block and a 32-bit disk block number, each block on the free list holds the numbers of 255 free blocks. (One slot is needed for the pointer to the next block). A 256-GB disk needs a free list of maximum 1,052,689 blocks to hold all 2²⁸ disk block numbers. Often free blocks are used to hold the free list.
 
-![Figure 5-18](../img/fig-5-18.png)
+![Figure 5-18](img/fig-5-18.png)
 
 _Figure 5-18. (a) Storing the free list on a linked list. (b) A bitmap._
 
@@ -9422,7 +9422,7 @@ The program then reads all the i-nodes. Starting from an i-node, it is possible 
 
 If the file system is consistent, each block will have a 1 either in the first table or in the second table, as illustrated in [Fig. 5-19](#535-file-system-reliability)(a). However, as a result of a crash, the tables might look like [Fig. 5-19](#535-file-system-reliability)(b), in which block 2 does not occur in either table. It will be reported as being a **missing block**. While missing blocks do no real harm, they do waste space and thus reduce the capacity of the disk. The solution to missing blocks is straightforward: the file system checker just adds them to the free list.
 
-![Figure 5-19](../img/fig-5-19.png)
+![Figure 5-19](img/fig-5-19.png)
 
 _Figure 5-19. File system states. (a) Consistent. (b) Missing block. (c) Duplicate block in free list. (d) Duplicate data block._
 
@@ -9480,7 +9480,7 @@ Various algorithms can be used to manage the cache, but a common one is to check
 
 Operation of the cache is illustrated in [Fig. 5-20](#536-file-system-performance). Since there are many (often thousands of) blocks in the cache, some way is needed to determine quickly if a given block is present. The usual way is to hash the device and disk address and look up the result in a hash table. All the blocks with the same hash value are chained together on a linked list so the collision chain can be followed.
 
-![Figure 5-20](../img/fig-5-20.png)
+![Figure 5-20](img/fig-5-20.png)
 
 _Figure 5-20. The buffer cache data structures._
 
@@ -9528,7 +9528,7 @@ However, even with a free list, some block clustering can be done. The trick is 
 
 Another performance bottleneck in systems that use i-nodes or anything equivalent to i-nodes is that reading even a short file requires two disk accesses: one for the i-node and one for the block. The usual i-node placement is shown in [Fig. 5-21](#536-file-system-performance)(a). Here all the i-nodes are near the beginning of the disk, so the average distance between an i-node and its blocks will be about half the number of cylinders, requiring long seeks.
 
-![Figure 5-21](../img/fig-5-21.png)
+![Figure 5-21](img/fig-5-21.png)
 
 _Figure 5-21. (a) I-nodes placed at the start of the disk. (b) Disk divided into cylinder groups, each with its own blocks and i-nodes._
 
@@ -9744,7 +9744,7 @@ Another technique is signature analysis. The user signs his name with a special 
 
 Finger length analysis is surprisingly practical. When this is used, each terminal has a device like the one of [Fig. 5-23](#544-user-authentication). The user inserts his hand into it, and the length of each of his fingers is measured and checked against the data base.
 
-![Figure 5-23](../img/fig-5-23.png)
+![Figure 5-23](img/fig-5-23.png)
 
 _Figure 5-23. A device for measuring finger length._
 
@@ -9786,7 +9786,7 @@ In order to discuss different protection mechanisms, it is useful to introduce t
 
 [Figure 5-24](#551-protection-domains) shows three domains, showing the objects in each domain and the rights [Read, Write, eXecute] available on each object. Note that _Printer1_ is in two domains at the same time. Although not shown in this example, it is possible for the same object to be in multiple domains, with _different_ rights in each one.
 
-![Figure 5-24](../img/fig-5-24.png)
+![Figure 5-24](img/fig-5-24.png)
 
 _Figure 5-24. Three protection domains._
 
@@ -9802,13 +9802,13 @@ An important question is how the system keeps track of which object belongs to w
 
 _p. 539_
 
-![Figure 5-25](../img/fig-5-25.png)
+![Figure 5-25](img/fig-5-25.png)
 
 _Figure 5-25. A protection matrix._
 
 Domain switching itself can be easily included in the matrix model by realizing that a domain is itself an object, with the operation enter. [Figure 5-26](#551-protection-domains) shows the matrix of [Fig. 5-25](#551-protection-domains) again, only now with the three domains as objects themselves. Processes in domain 1 can switch to domain 2, but once there, they cannot go back. This situation models executing a SETUID program in UNIX. No other domain switches are permitted in this example.
 
-![Figure 5-26](../img/fig-5-26.png)
+![Figure 5-26](img/fig-5-26.png)
 
 _Figure 5-26. A protection matrix with domains as objects._
 
@@ -9820,7 +9820,7 @@ _p. 540_
 
 The first technique consists of associating with each object an (ordered) list containing all the domains that may access the object, and how. This list is called the **Access Control List** or **ACL** and is illustrated in [Fig. 5-27](#552-access-control-lists). Here we see three processes, each belonging to a different domain. _A_, _B_, and _C_, and three files _F1_, _F2_, and _F3_. For simplicity, we will assume that each domain corresponds to exactly one user, in this case, users _A_, _B_, and _C_. Often in the security literature, the users are called **subjects** or **principals**, to contrast them with the things owned, the **objects**, such as files.
 
-![Figure 5-27](../img/fig-5-27.png)
+![Figure 5-27](img/fig-5-27.png)
 
 _Figure 5-27. Use of access control lists to manage file access._
 
@@ -9888,7 +9888,7 @@ The other way of slicing up the matrix of [Fig. 5-26](#551-protection-domains) i
 
 A set of three processes and their capability lists is shown in [Fig. 5-29](#553-capabilities).
 
-![Figure 5-29](../img/fig-5-29.png)
+![Figure 5-29](img/fig-5-29.png)
 
 _Figure 5-29. When capabilities are used, each process has a capability list._
 
@@ -9954,7 +9954,7 @@ _p. 546_
 
 The third process is the collaborator, which is conspiring with the server to indeed steal the client’s confidential data. The collaborator and server are typically owned by the same person. These three processes are shown in [Fig. 5-31](#554-covert-channels). The object of this exercise is to design a system in which it is impossible for the server process to leak to the collaborator process the information that it has legitimately received from the client process. Lampson called this the **confinement problem**.
 
-![Figure 5-31](../img/fig-5-31.png)
+![Figure 5-31](img/fig-5-31.png)
 
 _Figure 5-31. (a) The client, server, and collaborator processes. (b) The encapsulated server can still leak to the collaborator via covert channels._
 
@@ -9968,7 +9968,7 @@ _p. 547_
 
 Modulating the CPU usage is not the only covert channel. The paging rate can also be modulated (many page faults for a 1, no page faults for a 0). In fact, almost any way of degrading system performance in a clocked way is a candidate. If the system provides a way of locking files, then the server can lock some file to indicate a 1, and unlock it to indicate a 0. On some systems, it may be possible for a process to detect the status of a lock even on a file that it cannot access. This covert channel is illustrated in [Fig. 5-32](#554-covert-channels), with the file locked or unlocked for some fixed time interval known to both the server and collaborator. In this example, the secret bit stream 11010100 is being transmitted.
 
-![Figure 5-32](../img/fig-5-32.png)
+![Figure 5-32](img/fig-5-32.png)
 
 _Figure 5-32. A covert channel using file locking._
 
@@ -10055,7 +10055,7 @@ The structure of the file system is basically the same as that of the process ma
 
 A MINIX 3 file system is a logical, self-contained entity with i-nodes, directories, and data blocks. It can be stored on any block device, such as a floppy disk or a hard disk partition. In all cases, the layout of the file system has the same structure. [Figure 5-34](#562-file-system-layout) shows this layout for a floppy disk or a small hard disk partition with 64 i-nodes and a 1-KB block size. In this simple example, the zone bitmap is just one 1-KB block, so it can keep track of no more than 8192 1-KB zones (blocks), thus limiting the file system to 8 MB. Even for a floppy disk, only 64 i-nodes puts a severe limit on the number of files, so rather than the four blocks reserved for i-nodes in the figure, more would probably be used. Reserving eight blocks for i-nodes would be more practical but our diagram would not look as nice. For a modern hard disk, both the i-node and zone bitmaps will be much larger than 1 block, of course. The relative size of the various components in [Fig. 5-34](#562-file-system-layout) may vary from file system to file system, depending on their sizes, how many files are allowed maximum, and so on. But all the components are always present and in the same order.
 
-![Figure 5-34](../img/fig-5-34.png)
+![Figure 5-34](img/fig-5-34.png)
 
 _Figure 5-34. Disk layout for a floppy disk or small hard disk partition, with 64 i-nodes and a 1-KB block size (i.e., two consecutive 512-byte sectors are treated as a single block)._
 
@@ -10065,7 +10065,7 @@ _p. 551_
 
 The **superblock** contains information describing the layout of the file system. Like the boot block, the superblock is always 1024 bytes, regardless of the block size used for the rest of the file system. It is illustrated in [Fig. 5-35](#562-file-system-layout).
 
-![Figure 5-35](../img/fig-5-35.png)
+![Figure 5-35](img/fig-5-35.png)
 
 _Figure 5-35. The MINIX 3 superblock._
 
@@ -10123,7 +10123,7 @@ The solution is to check for this situation when a write is done beyond the end 
 
 The layout of the MINIX 3 i-node is given in [Fig. 5-36](#564-i-nodes). It is almost the same as a standard UNIX i-node. The disk zone pointers are 32-bit pointers, and there are only 9 pointers, 7 direct and 2 indirect. The MINIX 3 i-nodes occupy 64 bytes, the same as standard UNIX i-nodes, and there is space available for a 10th (triple indirect) pointer, although its use is not supported by the standard version of the FS. The MINIX 3 i-node access, modification time and i-node change times are standard, as in UNIX. The last of these is updated for almost every file operation except a read of the file.
 
-![Figure 5-36](../img/fig-5-36.png)
+![Figure 5-36](img/fig-5-36.png)
 
 _Figure 5-36. The MINIX i-node._
 
@@ -10143,7 +10143,7 @@ As a final note on i-nodes, we mention that the structure of [Fig. 5-36](#564-i-
 
 MINIX 3 uses a block cache to improve file system performance. The cache is implemented as a fixed array of buffers, each consisting of a header containing pointers, counters, and flags, and a body with room for one disk block. All the buffers that are not in use are chained together in a double-linked list, from most recently used (MRU) to least recently used (LRU) as illustrated in [Fig. 5-37](#565-the-block-cache).
 
-![Figure 5-37](../img/fig-5-37.png)
+![Figure 5-37](img/fig-5-37.png)
 
 _Figure 5-37. The linked lists used by the block cache._
 
@@ -10209,7 +10209,7 @@ mount /dev/c0d1p2 /usr
 
 on the terminal, the file system contained on hard disk 1, partition 2 is mounted on top of `/usr/` in the root file system. The file systems before and after mounting are shown in [Fig. 5-38](#566-directories-and-paths).
 
-![Figure 5-38](../img/fig-5-38.png)
+![Figure 5-38](img/fig-5-38.png)
 
 _Figure 5-38. (a) Root file system. (b) An unmounted file system. (c) The result of mounting the file system of (b) on /usr/._
 
@@ -10245,7 +10245,7 @@ Now the shell reads some more of the shell script and forks off another child. I
 
 As a result, it is not possible to put the file position in the process table. It really must be shared. The solution used in UNIX and MINIX 3 is to introduce a new, shared table, `filp`, which contains all the file positions. Its use is illustrated in [Fig. 5-39](#567-file-descriptors). By having the file position truly shared, the semantics of `fork` can be implemented correctly, and shell scripts work properly.
 
-![Figure 5-39](../img/fig-5-39.png)
+![Figure 5-39](img/fig-5-39.png)
 
 _Figure 5-39. How file positions are shared between a parent and a child._
 
@@ -10583,7 +10583,7 @@ Next, the file system’s own initialization is completed. First important const
 
 The first function called by `fs_init` after it finishes its interaction with the process manager is `buf_pool`, which begins on line [24132](src/servers/fs/main.c#L133). It builds the linked lists used by the block cache. [Figure 5-37](#565-the-block-cache) shows the normal state of the block cache, in which all blocks are linked on both the LRU chain and a hash chain. It may be helpful to see how the situation of [Fig. 5-37](#565-the-block-cache) comes about. Immediately after the cache is initialized by `buf_pool`, all the buffers will be on the LRU chain, and all will be linked into the 0th hash chain, as in [Fig. 5-44](#573-the-main-program)(a). When a buffer is requested, and while it is in use, we have the situation of [Fig. 5-44](#573-the-main-program)(b), in which we see that a block has been removed from the LRU chain and is now on a different hash chain.
 
-![Figure 5-44](../img/fig-5-44.png)
+![Figure 5-44](img/fig-5-44.png)
 
 _Figure 5-44. Block cache initialization. (a) Before any buffers have been used. (b) After one block has been requested. (c) After the block has been released._
 
@@ -10687,7 +10687,7 @@ The heart of the read mechanism, at least for ordinary files, is the loop starti
 
 These rules mean that a chunk never requires two disk blocks to satisfy it. [Figure 5-45](#574-operations-on-individual-files) shows three examples of how the chunk size is determined, for chunk sizes of 6, 2, and 1 bytes, respectively. The actual calculation is done on lines [25159](src/servers/fs/read.c#L160) to [25169](src/servers/fs/read.c#L170).
 
-![Figure 5-45](../img/fig-5-45.png)
+![Figure 5-45](img/fig-5-45.png)
 
 _Figure 5-45. Three examples of how the first chunk size is determined for a 10-byte file. The block size is 8 bytes, and the number of bytes requested is 6. The chunk is shown shaded._
 
@@ -10717,7 +10717,7 @@ Then `rw_scattered` is called with a list of blocks. We have previously discusse
 
 [Figure 5-46](#574-operations-on-individual-files) shows the relations between some of the major procedures involved in reading a file—in particular, who calls whom.
 
-![Figure 5-46](../img/fig-5-46.png)
+![Figure 5-46](img/fig-5-46.png)
 
 _Figure 5-46. Some of the procedures involved in reading a file._
 
@@ -10739,7 +10739,7 @@ The next procedure in `write.c` is `clear_zone` (line [25747](src/servers/fs/wri
 
 *New_block* (line [25787](src/servers/fs/write.c#L188)) is called by `rw_chunk` whenever a new block is needed. [Figure 5-47](#574-operations-on-individual-files) shows six successive stages of the growth of a sequential file. The block size is 1-KB and the zone size is 2-KB in this example.
 
-![Figure 5-47](../img/fig-5-47.png)
+![Figure 5-47](img/fig-5-47.png)
 
 _Figure 5-47. (a)–(f) The successive allocation of 1-KB blocks with a 2-KB zone._
 
@@ -10785,7 +10785,7 @@ At this point, `last_dir` has the path name and a pointer to the i-node of the d
 
 Although `advance` controls the string lookup, the actual comparison of the string against the directory entries is done in `search_dir` (line [26535](src/servers/fs/path.c#L236)), which is the only place in the file system where directory files are actually examined. It contains two nested loops, one to loop over the blocks in a directory, and one to loop over the entries in a block. *Search_dir* is also used to enter and delete names from directories. [Figure 5-48](#575-directories-and-paths) shows the relationships between some of the major procedures used in looking up path names.
 
-![Figure 5-48](../img/fig-5-48.png)
+![Figure 5-48](img/fig-5-48.png)
 
 _Figure 5-48. Some of the procedures used in looking up path names._
 
