@@ -1,0 +1,4 @@
+.git/
+.DS_Store
+build/
+xv6-riscv/
